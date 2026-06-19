@@ -1,0 +1,2215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPAYESY - MLM Software Solutions</title>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1e40af;
+        --accent: #f59e0b;
+        --accent-dark: #d97706;
+        --white: #ffffff;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+        --red: #dc2626;
+        --green: #16a34a;
+        --blue: #2563eb;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+        --shadow-md:
+          0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+        --shadow-xl:
+          0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+        --radius-sm: 6px;
+        --radius: 10px;
+        --radius-lg: 16px;
+        --radius-xl: 20px;
+        --transition: 0.3s ease;
+        --transition-slow: 0.5s ease;
+        --max-width: 1200px;
+        --nav-height: 70px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        color: var(--gray-800);
+        background: var(--white);
+        line-height: 1.6;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ============ SCROLL ANIMATIONS ============ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+      .reveal-delay-4 {
+        transition-delay: 0.4s;
+      }
+      .reveal-delay-5 {
+        transition-delay: 0.5s;
+      }
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-40px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal-left.is-visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(40px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal-right.is-visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.9);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal-scale.is-visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* ============ NAVBAR ============ */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: var(--shadow-sm);
+        transition: all var(--transition);
+        height: var(--nav-height);
+        display: flex;
+        align-items: center;
+      }
+      .navbar.scrolled {
+        box-shadow: var(--shadow-md);
+        background: rgba(255, 255, 255, 0.98);
+      }
+      .nav-container {
+        width: 100%;
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+      }
+      .nav-logo {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        z-index: 1001;
+      }
+      .nav-logo img {
+        height: 40px;
+        width: auto;
+        object-fit: contain;
+        border-radius: var(--radius-sm);
+        transition: transform var(--transition);
+      }
+      .nav-logo:hover img {
+        transform: scale(1.05);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--gray-700);
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 8px 16px;
+        border-radius: 25px;
+        transition: all var(--transition);
+        position: relative;
+        white-space: nowrap;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary);
+        background: rgba(37, 99, 235, 0.06);
+      }
+      .nav-login-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: var(--white) !important;
+        padding: 10px 22px !important;
+        border-radius: 25px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.3px;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        transition: all var(--transition) !important;
+      }
+      .nav-login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45) !important;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+        color: var(--white) !important;
+      }
+
+      /* Hamburger */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        z-index: 1001;
+        background: transparent;
+        border: none;
+        padding: 6px;
+        gap: 5px;
+        border-radius: var(--radius-sm);
+        transition: background var(--transition);
+      }
+      .hamburger:hover {
+        background: var(--gray-100);
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2.5px;
+        background: var(--gray-800);
+        border-radius: 3px;
+        transition: all 0.35s ease;
+        transform-origin: center;
+      }
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      /* Mobile Menu Overlay */
+      .mobile-menu-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .mobile-menu-overlay.active {
+        opacity: 1;
+      }
+
+      /* ============ HERO SECTION ============ */
+      .hero {
+        margin-top: var(--nav-height);
+        position: relative;
+        width: 100%;
+        height: 75vh;
+        min-height: 450px;
+        max-height: 700px;
+        overflow: hidden;
+        background: var(--gray-900);
+      }
+      .hero-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
+      }
+      .hero-slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.35) 0%,
+          rgba(0, 0, 0, 0.15) 40%,
+          rgba(0, 0, 0, 0.55) 100%
+        );
+        pointer-events: none;
+      }
+      .hero-content {
+        position: absolute;
+        bottom: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        text-align: center;
+        color: var(--white);
+        width: 90%;
+        max-width: 700px;
+        pointer-events: none;
+      }
+      .hero-content h1 {
+        font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        margin-bottom: 10px;
+        line-height: 1.2;
+      }
+      .hero-content p {
+        font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+        opacity: 0.9;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+        margin-bottom: 20px;
+      }
+      .hero-cta {
+        pointer-events: auto;
+        display: inline-block;
+        background: var(--accent);
+        color: var(--gray-900);
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.3px;
+        transition: all var(--transition);
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+      }
+      .hero-cta:hover {
+        background: #fbbf24;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(245, 158, 11, 0.5);
+      }
+      .hero-dots {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+      }
+      .hero-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all var(--transition);
+      }
+      .hero-dot.active {
+        background: var(--white);
+        border-color: var(--accent);
+        width: 28px;
+        border-radius: 12px;
+      }
+      .hero-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(4px);
+        border: none;
+        color: var(--white);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all var(--transition);
+        opacity: 0.7;
+      }
+      .hero-arrow:hover {
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .hero-arrow.prev {
+        left: 12px;
+      }
+      .hero-arrow.next {
+        right: 12px;
+      }
+
+      /* ============ SECTION STYLES ============ */
+      .section {
+        padding: 60px 20px;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .section-header .badge {
+        display: inline-block;
+        background: rgba(37, 99, 235, 0.08);
+        color: var(--primary);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .section-header h2 {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        font-weight: 800;
+        color: var(--gray-900);
+        letter-spacing: -0.3px;
+        margin-bottom: 8px;
+      }
+      .section-header .underline {
+        width: 50px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        border-radius: 4px;
+        margin: 0 auto;
+      }
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      /* ============ ABOUT SECTION ============ */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        align-items: center;
+      }
+      .about-image-wrapper {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-xl);
+        aspect-ratio: 4/3;
+        max-height: 420px;
+      }
+      .about-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .about-image-wrapper:hover img {
+        transform: scale(1.04);
+      }
+      .about-image-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 3px solid rgba(37, 99, 235, 0.15);
+        border-radius: var(--radius-lg);
+        pointer-events: none;
+      }
+      .about-badge {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        background: var(--primary);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        z-index: 2;
+        box-shadow: var(--shadow-md);
+      }
+      .about-text h2 {
+        font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+        font-weight: 800;
+        color: var(--gray-900);
+        margin-bottom: 14px;
+      }
+      .about-text .highlight {
+        color: var(--primary);
+      }
+      .about-text p {
+        color: var(--gray-600);
+        font-size: 1rem;
+        line-height: 1.75;
+        margin-bottom: 16px;
+      }
+      .about-stats {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .about-stat {
+        text-align: center;
+        background: var(--gray-50);
+        padding: 16px 20px;
+        border-radius: var(--radius);
+        flex: 1;
+        min-width: 90px;
+        box-shadow: var(--shadow-sm);
+      }
+      .about-stat .stat-num {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary);
+        display: block;
+      }
+      .about-stat .stat-label {
+        font-size: 0.8rem;
+        color: var(--gray-500);
+        font-weight: 500;
+      }
+
+      /* ============ PRODUCTS SECTION ============ */
+      .products-section {
+        background: var(--gray-50);
+      }
+      .products-carousel-wrapper {
+        position: relative;
+        overflow: hidden;
+        padding: 10px 0 30px;
+      }
+      .products-track {
+        display: flex;
+        gap: 20px;
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
+      }
+      .product-card {
+        flex-shrink: 0;
+        width: calc(100% - 0px);
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        padding: 28px 22px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition);
+        border: 1px solid var(--gray-100);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(37, 99, 235, 0.2);
+      }
+      .product-card .product-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 16px;
+        background: linear-gradient(
+          135deg,
+          rgba(37, 99, 235, 0.1),
+          rgba(245, 158, 11, 0.1)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+      }
+      .product-card h3 {
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 6px;
+        font-size: 1.1rem;
+      }
+      .product-card p {
+        color: var(--gray-500);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .product-card .product-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--accent);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 12px;
+      }
+      .products-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .products-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gray-300);
+        cursor: pointer;
+        border: none;
+        transition: all var(--transition);
+      }
+      .products-dot.active {
+        background: var(--primary);
+        width: 24px;
+        border-radius: 10px;
+      }
+
+      /* ============ PRICING SECTION ============ */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        align-items: stretch;
+      }
+      .pricing-card {
+        background: var(--white);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--gray-100);
+        transition: all var(--transition);
+        display: flex;
+        flex-direction: column;
+      }
+      .pricing-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-xl);
+      }
+      .pricing-header {
+        padding: 24px 20px 18px;
+        text-align: center;
+        color: white;
+        position: relative;
+      }
+      .pricing-header .pricing-badge {
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .pricing-header .pricing-package {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.9;
+        margin-bottom: 8px;
+      }
+      .pricing-header .price {
+        font-size: 2.4rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .pricing-body {
+        padding: 20px 20px 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .pricing-body h4 {
+        font-weight: 700;
+        color: var(--gray-900);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+      .pricing-body ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pricing-body ul li {
+        font-size: 0.9rem;
+        color: var(--gray-600);
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .pricing-body ul li::before {
+        content: "✔️";
+        flex-shrink: 0;
+      }
+      .pricing-card .monthly,
+      .pricing-card .withdrawal,
+      .pricing-card .wallet-usage {
+        background: var(--gray-50);
+        padding: 12px 14px;
+        border-radius: var(--radius);
+        font-size: 0.85rem;
+        color: var(--gray-700);
+        line-height: 1.5;
+      }
+      .pricing-card .monthly strong,
+      .pricing-card .withdrawal strong {
+        display: block;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-top: 2px;
+      }
+      .wallet-usage p {
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: var(--gray-800);
+      }
+      .wallet-usage span {
+        display: inline-block;
+        background: white;
+        padding: 4px 10px;
+        border-radius: 20px;
+        margin: 2px 3px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-100);
+      }
+      .pricing-card.retailer .pricing-header {
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+      }
+      .pricing-card.distributor .pricing-header {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+      }
+      .pricing-card.master .pricing-header {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      }
+
+      /* ============ TESTIMONIALS SECTION ============ */
+      .testimonials-carousel-wrapper {
+        position: relative;
+        overflow: hidden;
+        padding: 10px 0 30px;
+      }
+      .testimonials-track {
+        display: flex;
+        gap: 20px;
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
+      }
+      .testimonial-card {
+        flex-shrink: 0;
+        width: calc(100% - 0px);
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        padding: 28px 22px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--gray-100);
+        text-align: center;
+        transition: all var(--transition);
+      }
+      .testimonial-card:hover {
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(37, 99, 235, 0.15);
+      }
+      .testimonial-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        margin: 0 auto 14px;
+        object-fit: cover;
+        border: 3px solid var(--primary);
+        box-shadow: var(--shadow);
+      }
+      .testimonial-stars {
+        color: #f59e0b;
+        font-size: 1rem;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+      }
+      .testimonial-card .quote {
+        font-style: italic;
+        color: var(--gray-600);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 12px;
+        position: relative;
+      }
+      .testimonial-card .quote::before {
+        content: '"';
+        font-size: 2.5rem;
+        color: var(--primary);
+        opacity: 0.25;
+        position: absolute;
+        top: -18px;
+        left: -8px;
+        font-weight: 700;
+      }
+      .testimonial-card .name {
+        font-weight: 700;
+        color: var(--gray-900);
+        font-size: 0.95rem;
+      }
+      .testimonial-card .role {
+        color: var(--gray-400);
+        font-size: 0.8rem;
+      }
+      .testimonials-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .testimonials-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gray-300);
+        cursor: pointer;
+        border: none;
+        transition: all var(--transition);
+      }
+      .testimonials-dot.active {
+        background: var(--primary);
+        width: 24px;
+        border-radius: 10px;
+      }
+
+      /* ============ TECH PARTNERS ============ */
+      .tech-partners-section {
+        background: var(--white);
+      }
+      .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .partner-logo-box {
+        background: var(--gray-50);
+        border-radius: var(--radius);
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 3/2;
+        border: 1px solid var(--gray-100);
+        transition: all var(--transition);
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--gray-400);
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .partner-logo-box:hover {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-md);
+        color: var(--primary);
+        background: rgba(37, 99, 235, 0.03);
+      }
+
+      /* ============ AD SCROLLING ============ */
+      .ad-scroll-section {
+        background: linear-gradient(135deg, var(--primary-dark), #1e3a8a);
+        padding: 16px 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .ad-scroll-inner {
+        display: inline-flex;
+        animation: scrollAd 25s linear infinite;
+        gap: 40px;
+      }
+      .ad-scroll-inner span {
+        color: var(--white);
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        opacity: 0.9;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      .ad-scroll-inner span::after {
+        content: "✦";
+        font-size: 0.6rem;
+        opacity: 0.7;
+      }
+      @keyframes scrollAd {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ============ CONTACT SECTION ============ */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .contact-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px;
+        background: var(--gray-50);
+        border-radius: var(--radius);
+        transition: all var(--transition);
+      }
+      .contact-info-item:hover {
+        background: rgba(37, 99, 235, 0.04);
+      }
+      .contact-info-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.1rem;
+      }
+      .contact-info-text strong {
+        display: block;
+        color: var(--gray-900);
+        font-size: 0.9rem;
+      }
+      .contact-info-text span {
+        color: var(--gray-500);
+        font-size: 0.85rem;
+      }
+      .contact-form {
+        background: var(--white);
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--gray-100);
+      }
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius);
+        font-size: 0.95rem;
+        font-family: inherit;
+        margin-bottom: 14px;
+        transition: all var(--transition);
+        background: var(--gray-50);
+        resize: vertical;
+      }
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+        background: var(--white);
+      }
+      .contact-form textarea {
+        min-height: 120px;
+      }
+      .contact-form button {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition: all var(--transition);
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+      }
+      .contact-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(37, 99, 235, 0.4);
+      }
+
+      /* ============ GALLERY SECTION ============ */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .gallery-item {
+        border-radius: var(--radius);
+        overflow: hidden;
+        aspect-ratio: 1;
+        cursor: pointer;
+        position: relative;
+        box-shadow: var(--shadow);
+        transition: all var(--transition);
+      }
+      .gallery-item:hover {
+        transform: scale(1.03);
+        box-shadow: var(--shadow-lg);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* ============ FOOTER ============ */
+      .footer {
+        background: var(--gray-900);
+        color: var(--gray-300);
+        padding: 40px 20px 20px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: var(--max-width);
+        margin: 0 auto;
+      }
+      .footer-col h4 {
+        color: var(--white);
+        font-weight: 700;
+        margin-bottom: 12px;
+        font-size: 1rem;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 6px;
+      }
+      .footer-col ul li a {
+        color: var(--gray-400);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color var(--transition);
+      }
+      .footer-col ul li a:hover {
+        color: var(--accent);
+      }
+      .footer-bottom {
+        text-align: center;
+        padding-top: 20px;
+        margin-top: 28px;
+        border-top: 1px solid var(--gray-700);
+        font-size: 0.8rem;
+        color: var(--gray-500);
+        max-width: var(--max-width);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* ============ MEDIA QUERIES ============ */
+      @media (min-width: 480px) {
+        .partners-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .product-card {
+          width: calc(85% - 10px);
+        }
+        .testimonial-card {
+          width: calc(85% - 10px);
+        }
+      }
+      @media (min-width: 768px) {
+        .section {
+          padding: 80px 30px;
+        }
+        .about-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+        }
+        .partners-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .contact-grid {
+          grid-template-columns: 1fr 1.3fr;
+          gap: 36px;
+        }
+        .product-card {
+          width: calc(50% - 10px);
+        }
+        .testimonial-card {
+          width: calc(50% - 10px);
+        }
+        .hero {
+          height: 80vh;
+          max-height: 650px;
+        }
+        .hero-arrow {
+          width: 50px;
+          height: 50px;
+          font-size: 1.5rem;
+        }
+        .hero-arrow.prev {
+          left: 20px;
+        }
+        .hero-arrow.next {
+          right: 20px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .product-card {
+          width: calc(33.333% - 16px);
+        }
+        .testimonial-card {
+          width: calc(33.333% - 16px);
+        }
+        .partners-grid {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .hero {
+          height: 85vh;
+          max-height: 700px;
+        }
+        .section {
+          padding: 90px 40px;
+        }
+      }
+      @media (max-width: 767px) {
+        .nav-links {
+          position: fixed;
+          top: 0;
+          right: -100%;
+          width: 280px;
+          height: 100vh;
+          background: var(--white);
+          flex-direction: column;
+          padding: 90px 30px 30px;
+          gap: 6px;
+          box-shadow: var(--shadow-xl);
+          transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          z-index: 1000;
+        }
+        .nav-links.active {
+          right: 0;
+        }
+        .nav-links a {
+          display: block;
+          padding: 12px 16px;
+          font-size: 1rem;
+          border-radius: var(--radius);
+        }
+        .nav-login-btn {
+          text-align: center;
+          margin-top: 8px;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .mobile-menu-overlay {
+          display: block;
+          pointer-events: none;
+        }
+        .mobile-menu-overlay.active {
+          pointer-events: auto;
+        }
+      }
+      @media (min-width: 768px) {
+        .mobile-menu-overlay {
+          display: none !important;
+          pointer-events: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="./index.html" class="nav-logo" aria-label="IPAYESY Home">
+          <img
+            src="WhatsApp Image 2026-06-19 at 11.48.52 AM.jpeg"
+            alt="IPAYESY Logo"
+            style="height: 40px; width: auto"
+          />
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#products">PRODUCTS</a></li>
+          <li><a href="#pricing">PRICING</a></li>
+          <li><a href="#gallery">GALLERY</a></li>
+          <li><a href="#testimonials">TESTIMONIALS</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+          <li><a href="#contact" class="nav-login-btn">LOGIN</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+      <div class="hero-track" id="heroTrack">
+        <div class="hero-slide">
+          <img
+            src="https://picsum.photos/seed/mlm1/1200/700"
+            alt="MLM Software Solution"
+            loading="eager"
+          />
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://picsum.photos/seed/mlm2/1200/700"
+            alt="Payment Gateway Integration"
+            loading="lazy"
+          />
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://picsum.photos/seed/mlm3/1200/700"
+            alt="E-Wallet Platform"
+            loading="lazy"
+          />
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://picsum.photos/seed/mlm4/1200/700"
+            alt="Global MLM Network"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="hero-content">
+        <h1>Powering the Future of MLM</h1>
+        <p>
+          Smart, Secure & Scalable MLM Software Solutions for the Digital Age
+        </p>
+        <a href="#contact" class="hero-cta">Get Started Now</a>
+      </div>
+      <button class="hero-arrow prev" id="heroPrev" aria-label="Previous slide">
+        &#10094;
+      </button>
+      <button class="hero-arrow next" id="heroNext" aria-label="Next slide">
+        &#10095;
+      </button>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">About Us</span>
+          <h2>From Karnataka to India to Global</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-image-wrapper reveal-left">
+            <img
+              src="https://picsum.photos/seed/team2026/600/450"
+              alt="IPAYESY Team"
+              loading="lazy"
+            />
+            <span class="about-badge">Est. 2026</span>
+          </div>
+          <div class="about-text reveal-right">
+            <h2>
+              Founded in <span class="highlight">2026</span> by
+              <span class="highlight">Nithish</span>
+            </h2>
+            <p>
+              IPAYESY was born in the vibrant tech landscape of
+              <strong>Karnataka</strong> with a bold vision — to revolutionize
+              the MLM software industry. What started as a passionate initiative
+              by <strong>Nithish</strong> in a small Karnataka office has
+              rapidly grown into a trusted name across <strong>India</strong>,
+              and now we're setting our sights on the
+              <strong>global stage</strong>.
+            </p>
+            <div class="about-stats">
+              <div class="about-stat">
+                <span class="stat-num">2026</span
+                ><span class="stat-label">Founded</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-num">500+</span
+                ><span class="stat-label">Clients</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-num">15+</span
+                ><span class="stat-label">States</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-num">🌍</span
+                ><span class="stat-label">Going Global</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTS SECTION ==================== -->
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">Our Products</span>
+          <h2>Comprehensive MLM Solutions</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="products-carousel-wrapper reveal-scale">
+          <div class="products-track" id="productsTrack">
+            <div class="product-card">
+              <span class="product-badge">Popular</span>
+              <div class="product-icon">💰</div>
+              <h3>E-Wallet System</h3>
+              <p>
+                Secure digital wallet with multi-currency support, instant
+                transfers & automated commission payouts.
+              </p>
+            </div>
+            <div class="product-card">
+              <div class="product-icon">💳</div>
+              <h3>Payment Gateway</h3>
+              <p>
+                Seamless payment processing with UPI, cards, net banking &
+                international payment support.
+              </p>
+            </div>
+            <div class="product-card">
+              <span class="product-badge">New</span>
+              <div class="product-icon">📊</div>
+              <h3>Commission Engine</h3>
+              <p>
+                Advanced binary, matrix & unilevel commission plans with
+                real-time calculation & reporting.
+              </p>
+            </div>
+            <div class="product-card">
+              <div class="product-icon">📱</div>
+              <h3>Recharge & Bill Pay</h3>
+              <p>
+                Integrated mobile recharge, DTH, electricity & utility bill
+                payments for member benefits.
+              </p>
+            </div>
+            <div class="product-card">
+              <div class="product-icon">🤝</div>
+              <h3>Member Management</h3>
+              <p>
+                Complete member lifecycle management with KYC, genealogy tree &
+                performance tracking.
+              </p>
+            </div>
+          </div>
+          <div class="products-dots" id="productsDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING SECTION ==================== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">Pricing</span>
+          <h2>Choose Your Package</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="pricing-grid">
+          <!-- RETAILER CARD -->
+          <div class="pricing-card retailer reveal reveal-delay-1">
+            <div class="pricing-header">
+              <span class="pricing-badge">🛒 RETAILER</span>
+              <div class="pricing-package">Package</div>
+              <div class="price">₹600</div>
+            </div>
+            <div class="pricing-body">
+              <h4>Benefits</h4>
+              <ul>
+                <li>Referral Income</li>
+                <li>5 Level Income</li>
+                <li>2% Recharge Commission</li>
+                <li>Shopping Benefits</li>
+                <li>QR Payment Benefits</li>
+                <li>CBP Benefits</li>
+                <li>PIN Generation</li>
+                <li>Wallet Upgrade Facility</li>
+              </ul>
+              <div class="monthly">Monthly Activity <strong>₹299+</strong></div>
+              <div class="withdrawal">
+                Withdrawal <strong>❌ Not Allowed</strong>
+              </div>
+              <div class="wallet-usage">
+                <p>Wallet Usage</p>
+                <span>✔️ Recharge</span>
+                <span>✔️ Shopping</span>
+                <span>✔️ QR Payments</span>
+                <span>✔️ PIN Purchase</span>
+                <span>✔️ Upgrade Package</span>
+              </div>
+            </div>
+          </div>
+          <!-- DISTRIBUTOR CARD -->
+          <div class="pricing-card distributor reveal reveal-delay-2">
+            <div class="pricing-header">
+              <span class="pricing-badge">🚀 DISTRIBUTOR</span>
+              <div class="pricing-package">Package</div>
+              <div class="price">₹1000</div>
+            </div>
+            <div class="pricing-body">
+              <h4>Benefits</h4>
+              <ul>
+                <li>Referral Income</li>
+                <li>Binary Income</li>
+                <li>15 Level Income</li>
+                <li>3% Recharge Commission</li>
+                <li>CBP Benefits</li>
+                <li>QR Benefits</li>
+                <li>PIN Generation</li>
+                <li>Wallet Upgrade Facility</li>
+              </ul>
+              <div class="monthly">Monthly Activity <strong>₹499+</strong></div>
+              <div class="withdrawal">
+                Withdrawal <strong>Minimum ₹1000</strong>
+              </div>
+            </div>
+          </div>
+          <!-- MASTER DISTRIBUTOR CARD -->
+          <div class="pricing-card master reveal reveal-delay-3">
+            <div class="pricing-header">
+              <span class="pricing-badge">👑 MASTER DISTRIBUTOR</span>
+              <div class="pricing-package">Package</div>
+              <div class="price">₹2000</div>
+            </div>
+            <div class="pricing-body">
+              <h4>Benefits</h4>
+              <ul>
+                <li>Referral Income</li>
+                <li>Binary Income</li>
+                <li>24 Level Income</li>
+                <li>4% Recharge Commission</li>
+                <li>PIN Franchise</li>
+                <li>Product Franchise</li>
+                <li>Bulk PIN Purchase</li>
+                <li>CBP Benefits</li>
+                <li>Wallet Upgrade Facility</li>
+              </ul>
+              <div class="monthly">Monthly Activity <strong>₹999+</strong></div>
+              <div class="withdrawal">
+                Withdrawal <strong>Minimum ₹2000</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GALLERY SECTION ==================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">Gallery</span>
+          <h2>Our Moments</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item reveal reveal-delay-1">
+            <img
+              src="https://picsum.photos/seed/gallery1/400/400"
+              alt="Office Event"
+              loading="lazy"
+            />
+          </div>
+          <div class="gallery-item reveal reveal-delay-2">
+            <img
+              src="https://picsum.photos/seed/gallery2/400/400"
+              alt="Team Meeting"
+              loading="lazy"
+            />
+          </div>
+          <div class="gallery-item reveal reveal-delay-3">
+            <img
+              src="https://picsum.photos/seed/gallery3/400/400"
+              alt="Conference"
+              loading="lazy"
+            />
+          </div>
+          <div class="gallery-item reveal reveal-delay-4">
+            <img
+              src="https://picsum.photos/seed/gallery4/400/400"
+              alt="Award Ceremony"
+              loading="lazy"
+            />
+          </div>
+          <div class="gallery-item reveal reveal-delay-5">
+            <img
+              src="https://picsum.photos/seed/gallery5/400/400"
+              alt="Workshop"
+              loading="lazy"
+            />
+          </div>
+          <div class="gallery-item reveal reveal-delay-1">
+            <img
+              src="https://picsum.photos/seed/gallery6/400/400"
+              alt="Celebration"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS SECTION ==================== -->
+    <section class="section products-section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">Testimonials</span>
+          <h2>What Our Clients Say</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="testimonials-carousel-wrapper reveal-scale">
+          <div class="testimonials-track" id="testimonialsTrack">
+            <div class="testimonial-card">
+              <img
+                src="https://picsum.photos/seed/client1/120/120"
+                alt="Rajesh Kumar"
+                class="testimonial-avatar"
+                loading="lazy"
+              />
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="quote">
+                IPAYESY transformed our MLM operations completely. The
+                commission engine is lightning fast and 100% accurate. Highly
+                recommended!
+              </p>
+              <p class="name">Rajesh Kumar</p>
+              <p class="role">CEO, GreenLife MLM</p>
+            </div>
+            <div class="testimonial-card">
+              <img
+                src="https://picsum.photos/seed/client2/120/120"
+                alt="Priya Sharma"
+                class="testimonial-avatar"
+                loading="lazy"
+              />
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="quote">
+                The e-wallet integration is seamless. Our members love the
+                instant payout feature. Best MLM software in India!
+              </p>
+              <p class="name">Priya Sharma</p>
+              <p class="role">Director, WellnessIndia</p>
+            </div>
+            <div class="testimonial-card">
+              <img
+                src="https://picsum.photos/seed/client3/120/120"
+                alt="Anil Verma"
+                class="testimonial-avatar"
+                loading="lazy"
+              />
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="quote">
+                From Karnataka to pan-India, IPAYESY has been our trusted tech
+                partner. Their support team is exceptional.
+              </p>
+              <p class="name">Anil Verma</p>
+              <p class="role">Founder, AyurDirect</p>
+            </div>
+            <div class="testimonial-card">
+              <img
+                src="https://picsum.photos/seed/client4/120/120"
+                alt="Meera Patel"
+                class="testimonial-avatar"
+                loading="lazy"
+              />
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="quote">
+                We scaled from 500 to 50,000 members in just 8 months thanks to
+                IPAYESY's robust platform. Truly world-class!
+              </p>
+              <p class="name">Meera Patel</p>
+              <p class="role">MD, GlowCare Network</p>
+            </div>
+            <div class="testimonial-card">
+              <img
+                src="https://picsum.photos/seed/client5/120/120"
+                alt="Suresh Reddy"
+                class="testimonial-avatar"
+                loading="lazy"
+              />
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="quote">
+                The genealogy tree visualization is brilliant. Our distributors
+                can track their entire downline effortlessly.
+              </p>
+              <p class="name">Suresh Reddy</p>
+              <p class="role">COO, NutriLife MLM</p>
+            </div>
+            <div class="testimonial-card">
+              <img
+                src="https://picsum.photos/seed/client6/120/120"
+                alt="Kavita Iyer"
+                class="testimonial-avatar"
+                loading="lazy"
+              />
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="quote">
+                IPAYESY's recharge and bill pay module added tremendous value
+                for our members. Great product, great team!
+              </p>
+              <p class="name">Kavita Iyer</p>
+              <p class="role">VP, Solaris Group</p>
+            </div>
+            <div class="testimonial-card">
+              <img
+                src="https://picsum.photos/seed/client7/120/120"
+                alt="Deepak Joshi"
+                class="testimonial-avatar"
+                loading="lazy"
+              />
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="quote">
+                Nithish and his team at IPAYESY are visionaries. The software is
+                ahead of its time. Proud to be an early adopter!
+              </p>
+              <p class="name">Deepak Joshi</p>
+              <p class="role">CEO, VedaWellness</p>
+            </div>
+          </div>
+          <div class="testimonials-dots" id="testimonialsDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECH PARTNERS ==================== -->
+    <section class="section tech-partners-section" id="tech-partners">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">Tech Partners</span>
+          <h2>Trusted By Industry Leaders</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="partners-grid">
+          <div class="partner-logo-box reveal reveal-delay-1">Razorpay</div>
+          <div class="partner-logo-box reveal reveal-delay-2">AWS Cloud</div>
+          <div class="partner-logo-box reveal reveal-delay-3">Google Cloud</div>
+          <div class="partner-logo-box reveal reveal-delay-4">Stripe</div>
+          <div class="partner-logo-box reveal reveal-delay-5">Paytm</div>
+          <div class="partner-logo-box reveal reveal-delay-1">PhonePe</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AD SCROLLING ==================== -->
+    <div class="ad-scroll-section">
+      <div class="ad-scroll-inner">
+        <span>🚀 New E-Wallet Feature Launched</span
+        ><span>🎉 500+ Happy Clients Across India</span
+        ><span>💡 Free Demo Available – Limited Slots</span
+        ><span>🏆 Awarded Best MLM Software 2026</span
+        ><span>🌍 Expanding Globally – Join Us</span
+        ><span>📱 Mobile App Coming Soon</span
+        ><span>💰 Special Offer for Early Adopters</span>
+        <span>🚀 New E-Wallet Feature Launched</span
+        ><span>🎉 500+ Happy Clients Across India</span
+        ><span>💡 Free Demo Available – Limited Slots</span
+        ><span>🏆 Awarded Best MLM Software 2026</span
+        ><span>🌍 Expanding Globally – Join Us</span
+        ><span>📱 Mobile App Coming Soon</span
+        ><span>💰 Special Offer for Early Adopters</span>
+      </div>
+    </div>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">Contact Us</span>
+          <h2>Get In Touch</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal-left">
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📍</div>
+              <div class="contact-info-text">
+                <strong>Our Office</strong
+                ><span>Karnataka, India – Serving Nationwide & Beyond</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📧</div>
+              <div class="contact-info-text">
+                <strong>Email Us</strong><span>support@ipayesy.com</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📞</div>
+              <div class="contact-info-text">
+                <strong>Call Us</strong><span>+91 98765 43210</span>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form reveal-right" id="contactForm">
+            <input type="text" placeholder="Your Full Name" required />
+            <input type="email" placeholder="Your Email Address" required />
+            <input type="tel" placeholder="Your Phone Number" />
+            <textarea
+              placeholder="Tell us about your MLM software needs..."
+              required
+            ></textarea>
+            <button type="submit">Send Message ✉️</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>IPAYESY</h4>
+          <ul>
+            <li><a href="#">Smart MLM Software</a></li>
+            <li><a href="#">Founded 2026, Karnataka</a></li>
+            <li><a href="#">From India to Global 🌍</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#products">E-Wallet</a></li>
+            <li><a href="#products">Payment Gateway</a></li>
+            <li><a href="#products">Commission Engine</a></li>
+            <li><a href="#products">Recharge & Bills</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 IPAYESY. All rights reserved. | Founded by Nithish in
+          Karnataka, India | Made with ❤️ for the MLM Community
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const navbar = document.getElementById("navbar");
+        const hamburger = document.getElementById("hamburger");
+        const navLinks = document.getElementById("navLinks");
+        const mobileOverlay = document.getElementById("mobileOverlay");
+        const heroTrack = document.getElementById("heroTrack");
+        const heroDots = document.getElementById("heroDots");
+        const heroPrev = document.getElementById("heroPrev");
+        const heroNext = document.getElementById("heroNext");
+        const productsTrack = document.getElementById("productsTrack");
+        const productsDots = document.getElementById("productsDots");
+        const testimonialsTrack = document.getElementById("testimonialsTrack");
+        const testimonialsDots = document.getElementById("testimonialsDots");
+        const contactForm = document.getElementById("contactForm");
+        const allNavLinks = document.querySelectorAll(".nav-links a");
+
+        function openMenu() {
+          navLinks.classList.add("active");
+          hamburger.classList.add("active");
+          mobileOverlay.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+        function closeMenu() {
+          navLinks.classList.remove("active");
+          hamburger.classList.remove("active");
+          mobileOverlay.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+        hamburger.addEventListener("click", () => {
+          if (navLinks.classList.contains("active")) closeMenu();
+          else openMenu();
+        });
+        mobileOverlay.addEventListener("click", closeMenu);
+        allNavLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth < 768) closeMenu();
+            allNavLinks.forEach((l) => l.classList.remove("active"));
+            link.classList.add("active");
+          });
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && navLinks.classList.contains("active"))
+            closeMenu();
+        });
+
+        function updateNavbar() {
+          if (window.scrollY > 30) navbar.classList.add("scrolled");
+          else navbar.classList.remove("scrolled");
+          const sections = document.querySelectorAll("section[id]");
+          const scrollPos = window.scrollY + 120;
+          let currentSection = "";
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            if (
+              scrollPos >= sectionTop &&
+              scrollPos < sectionTop + sectionHeight
+            ) {
+              currentSection = section.getAttribute("id");
+            }
+          });
+          allNavLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + currentSection)
+              link.classList.add("active");
+          });
+        }
+        window.addEventListener("scroll", updateNavbar, { passive: true });
+
+        const heroSlides = document.querySelectorAll(".hero-slide");
+        const totalHeroSlides = heroSlides.length;
+        let heroIndex = 0;
+        let heroInterval;
+        let heroUserInteracted = false;
+        let heroResumeTimeout;
+        heroSlides.forEach((_, i) => {
+          const dot = document.createElement("button");
+          dot.classList.add("hero-dot");
+          dot.setAttribute("aria-label", `Slide ${i + 1}`);
+          if (i === 0) dot.classList.add("active");
+          dot.addEventListener("click", () => goToHeroSlide(i));
+          heroDots.appendChild(dot);
+        });
+        const heroDotElements = document.querySelectorAll(".hero-dot");
+        function updateHeroSlide() {
+          heroTrack.style.transform = `translateX(-${heroIndex * 100}%)`;
+          heroDotElements.forEach((d, i) =>
+            d.classList.toggle("active", i === heroIndex),
+          );
+        }
+        function goToHeroSlide(index) {
+          heroIndex = index;
+          updateHeroSlide();
+          resetHeroAutoSlide();
+        }
+        function nextHeroSlide() {
+          heroIndex = (heroIndex + 1) % totalHeroSlides;
+          updateHeroSlide();
+        }
+        function prevHeroSlide() {
+          heroIndex = (heroIndex - 1 + totalHeroSlides) % totalHeroSlides;
+          updateHeroSlide();
+        }
+        function resetHeroAutoSlide() {
+          heroUserInteracted = true;
+          clearTimeout(heroResumeTimeout);
+          heroResumeTimeout = setTimeout(() => {
+            heroUserInteracted = false;
+          }, 5000);
+        }
+        function startHeroAutoSlide() {
+          clearInterval(heroInterval);
+          heroInterval = setInterval(() => {
+            if (!heroUserInteracted && document.visibilityState === "visible")
+              nextHeroSlide();
+          }, 3500);
+        }
+        heroPrev.addEventListener("click", () => {
+          prevHeroSlide();
+          resetHeroAutoSlide();
+        });
+        heroNext.addEventListener("click", () => {
+          nextHeroSlide();
+          resetHeroAutoSlide();
+        });
+        let heroTouchStartX = 0;
+        const heroEl = document.querySelector(".hero");
+        heroEl.addEventListener(
+          "touchstart",
+          (e) => {
+            heroTouchStartX = e.changedTouches[0].screenX;
+          },
+          { passive: true },
+        );
+        heroEl.addEventListener("touchend", (e) => {
+          const diff = heroTouchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(diff) > 50) {
+            if (diff > 0) nextHeroSlide();
+            else prevHeroSlide();
+            resetHeroAutoSlide();
+          }
+        });
+        heroEl.addEventListener("mouseenter", () => {
+          heroUserInteracted = true;
+        });
+        heroEl.addEventListener("mouseleave", () => {
+          heroUserInteracted = false;
+        });
+        startHeroAutoSlide();
+
+        const productCards = document.querySelectorAll(".product-card");
+        const totalProducts = productCards.length;
+        let productIndex = 0;
+        let productInterval;
+        let productsPerView = 1;
+        function updateProductsPerView() {
+          const w = window.innerWidth;
+          if (w >= 1024) productsPerView = 3;
+          else if (w >= 768) productsPerView = 2;
+          else productsPerView = 1;
+        }
+        updateProductsPerView();
+        function createProductsDots() {
+          productsDots.innerHTML = "";
+          const dotCount = totalProducts;
+          for (let i = 0; i < dotCount; i++) {
+            const dot = document.createElement("button");
+            dot.classList.add("products-dot");
+            if (i === 0) dot.classList.add("active");
+            dot.addEventListener("click", () => goToProductSlide(i));
+            productsDots.appendChild(dot);
+          }
+        }
+        createProductsDots();
+        const productDotElements = () =>
+          document.querySelectorAll(".products-dot");
+        function getProductCardWidth() {
+          const card = productCards[0];
+          return card ? card.offsetWidth + 20 : 300;
+        }
+        function updateProductSlide() {
+          const cardWidth = getProductCardWidth();
+          productsTrack.style.transform = `translateX(-${productIndex * cardWidth}px)`;
+          const dots = productDotElements();
+          dots.forEach((d, i) =>
+            d.classList.toggle("active", i === productIndex),
+          );
+        }
+        function goToProductSlide(index) {
+          const maxIndex = totalProducts - productsPerView;
+          productIndex = Math.max(0, Math.min(index, maxIndex));
+          updateProductSlide();
+          resetProductAutoSlide();
+        }
+        function nextProductSlide() {
+          const maxIndex = totalProducts - productsPerView;
+          productIndex = productIndex >= maxIndex ? 0 : productIndex + 1;
+          updateProductSlide();
+        }
+        let productUserInteracted = false;
+        let productResumeTimeout;
+        function resetProductAutoSlide() {
+          productUserInteracted = true;
+          clearTimeout(productResumeTimeout);
+          productResumeTimeout = setTimeout(() => {
+            productUserInteracted = false;
+          }, 4000);
+        }
+        function startProductAutoSlide() {
+          clearInterval(productInterval);
+          productInterval = setInterval(() => {
+            if (
+              !productUserInteracted &&
+              document.visibilityState === "visible"
+            )
+              nextProductSlide();
+          }, 3000);
+        }
+        let prodTouchStartX = 0;
+        const productsWrapper = document.querySelector(
+          ".products-carousel-wrapper",
+        );
+        productsWrapper.addEventListener(
+          "touchstart",
+          (e) => {
+            prodTouchStartX = e.changedTouches[0].screenX;
+          },
+          { passive: true },
+        );
+        productsWrapper.addEventListener("touchend", (e) => {
+          const diff = prodTouchStartX - e.changedTouches[0].screenX;
+          const maxIndex = totalProducts - productsPerView;
+          if (Math.abs(diff) > 40) {
+            if (diff > 0 && productIndex < maxIndex) productIndex++;
+            else if (diff < 0 && productIndex > 0) productIndex--;
+            updateProductSlide();
+            resetProductAutoSlide();
+          }
+        });
+        productsWrapper.addEventListener("mouseenter", () => {
+          productUserInteracted = true;
+        });
+        productsWrapper.addEventListener("mouseleave", () => {
+          productUserInteracted = false;
+        });
+        startProductAutoSlide();
+
+        const testimonialCards = document.querySelectorAll(".testimonial-card");
+        const totalTestimonials = testimonialCards.length;
+        let testimonialIndex = 0;
+        let testimonialInterval;
+        let testimonialsPerView = 1;
+        function updateTestimonialsPerView() {
+          const w = window.innerWidth;
+          if (w >= 1024) testimonialsPerView = 3;
+          else if (w >= 768) testimonialsPerView = 2;
+          else testimonialsPerView = 1;
+        }
+        updateTestimonialsPerView();
+        function createTestimonialsDots() {
+          testimonialsDots.innerHTML = "";
+          const dotCount = totalTestimonials;
+          for (let i = 0; i < dotCount; i++) {
+            const dot = document.createElement("button");
+            dot.classList.add("testimonials-dot");
+            if (i === 0) dot.classList.add("active");
+            dot.addEventListener("click", () => goToTestimonialSlide(i));
+            testimonialsDots.appendChild(dot);
+          }
+        }
+        createTestimonialsDots();
+        const testimonialDotElements = () =>
+          document.querySelectorAll(".testimonials-dot");
+        function getTestimonialCardWidth() {
+          const card = testimonialCards[0];
+          return card ? card.offsetWidth + 20 : 300;
+        }
+        function updateTestimonialSlide() {
+          const cardWidth = getTestimonialCardWidth();
+          testimonialsTrack.style.transform = `translateX(-${testimonialIndex * cardWidth}px)`;
+          const dots = testimonialDotElements();
+          dots.forEach((d, i) =>
+            d.classList.toggle("active", i === testimonialIndex),
+          );
+        }
+        function goToTestimonialSlide(index) {
+          const maxIndex = totalTestimonials - testimonialsPerView;
+          testimonialIndex = Math.max(0, Math.min(index, maxIndex));
+          updateTestimonialSlide();
+          resetTestimonialAutoSlide();
+        }
+        function nextTestimonialSlide() {
+          const maxIndex = totalTestimonials - testimonialsPerView;
+          testimonialIndex =
+            testimonialIndex >= maxIndex ? 0 : testimonialIndex + 1;
+          updateTestimonialSlide();
+        }
+        let testimonialUserInteracted = false;
+        let testimonialResumeTimeout;
+        function resetTestimonialAutoSlide() {
+          testimonialUserInteracted = true;
+          clearTimeout(testimonialResumeTimeout);
+          testimonialResumeTimeout = setTimeout(() => {
+            testimonialUserInteracted = false;
+          }, 4000);
+        }
+        function startTestimonialAutoSlide() {
+          clearInterval(testimonialInterval);
+          testimonialInterval = setInterval(() => {
+            if (
+              !testimonialUserInteracted &&
+              document.visibilityState === "visible"
+            )
+              nextTestimonialSlide();
+          }, 3500);
+        }
+        let testTouchStartX = 0;
+        const testimonialsWrapper = document.querySelector(
+          ".testimonials-carousel-wrapper",
+        );
+        testimonialsWrapper.addEventListener(
+          "touchstart",
+          (e) => {
+            testTouchStartX = e.changedTouches[0].screenX;
+          },
+          { passive: true },
+        );
+        testimonialsWrapper.addEventListener("touchend", (e) => {
+          const diff = testTouchStartX - e.changedTouches[0].screenX;
+          const maxIndex = totalTestimonials - testimonialsPerView;
+          if (Math.abs(diff) > 40) {
+            if (diff > 0 && testimonialIndex < maxIndex) testimonialIndex++;
+            else if (diff < 0 && testimonialIndex > 0) testimonialIndex--;
+            updateTestimonialSlide();
+            resetTestimonialAutoSlide();
+          }
+        });
+        testimonialsWrapper.addEventListener("mouseenter", () => {
+          testimonialUserInteracted = true;
+        });
+        testimonialsWrapper.addEventListener("mouseleave", () => {
+          testimonialUserInteracted = false;
+        });
+        startTestimonialAutoSlide();
+
+        const revealElements = document.querySelectorAll(
+          ".reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-delay-1, .reveal-delay-2, .reveal-delay-3, .reveal-delay-4, .reveal-delay-5",
+        );
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px 0px -60px 0px",
+          threshold: 0.15,
+        };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+        revealElements.forEach((el) => observer.observe(el));
+
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const btn = contactForm.querySelector("button");
+          const originalText = btn.textContent;
+          btn.textContent = "Sending...";
+          btn.disabled = true;
+          btn.style.opacity = "0.7";
+          setTimeout(() => {
+            btn.textContent = "✅ Message Sent!";
+            btn.style.background = "linear-gradient(135deg, #10b981, #059669)";
+            btn.style.opacity = "1";
+            contactForm.reset();
+            setTimeout(() => {
+              btn.textContent = originalText;
+              btn.style.background = "";
+              btn.disabled = false;
+            }, 2500);
+          }, 1200);
+        });
+
+        let resizeDebounce;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeDebounce);
+          resizeDebounce = setTimeout(() => {
+            updateProductsPerView();
+            createProductsDots();
+            updateProductSlide();
+            updateTestimonialsPerView();
+            createTestimonialsDots();
+            updateTestimonialSlide();
+          }, 250);
+        });
+
+        updateHeroSlide();
+        updateProductSlide();
+        updateTestimonialSlide();
+        updateNavbar();
+      })();
+    </script>
+  </body>
+</html>
